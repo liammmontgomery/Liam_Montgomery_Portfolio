@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liam Montgomery — Applied Geographer & GIS Analyst</title>
+<meta name="description" content="Portfolio of Liam Montgomery, applied geographer and GIS analyst. Remote sensing, urban planning, spatial analysis, and selectively-applied ML. Based in Boulder/Denver, Colorado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f1e8;
+    --text: #1a1a1a;
+    --text-muted: #4a4a4a;
+    --accent: #1b365d;
+    --accent-light: #2a4d7a;
+    --border: #d9d2c1;
+    --card-bg: #fdfbf5;
+    --max-width: 1100px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-weight: 400;
+    line-height: 1.65;
+    font-size: 17px;
+  }
+
+  /* --- NAV --- */
+  .nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(245, 241, 232, 0.88);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(217, 210, 193, 0.6);
+    padding: 0.9rem 2rem;
+  }
+  .nav__inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+  }
+  .nav__brand {
+    font-family: 'Lora', serif;
+    font-weight: 600;
+    font-size: 1.02rem;
+    color: var(--text);
+    letter-spacing: 0.01em;
+    border-bottom: none;
+    white-space: nowrap;
+  }
+  .nav__links {
+    display: flex;
+    gap: 1.3rem;
+    align-items: center;
+  }
+  .nav__link {
+    font-size: 0.86rem;
+    color: var(--text-muted);
+    font-weight: 500;
+    border-bottom: none;
+    transition: color 0.2s;
+    letter-spacing: 0.01em;
+  }
+  .nav__link:hover { color: var(--accent); }
+  .nav__link--button {
+    color: var(--accent);
+    font-weight: 600;
+    padding: 0.4rem 0.95rem;
+    border: 1.5px solid var(--accent);
+    transition: background 0.2s, color 0.2s;
+    margin-left: 0.3rem;
+  }
+  .nav__link--button:hover { background: var(--accent); color: #fff; }
+  @media (max-width: 720px) {
+    .nav__link--section { display: none; }
+    .nav { padding: 0.85rem 1.25rem; }
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Lora', Georgia, serif;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--text);
+  }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color 0.2s; }
+  a:hover { border-bottom-color: var(--accent); }
+
+  /* --- HERO --- */
+  .hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    min-height: 600px;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    background-color: #a8c4a4;
+  }
+  .hero__bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('assets/montlab5final.jpg');
+    background-size: cover;
+    background-position: center;
+    z-index: 1;
+  }
+  .hero__gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(26,26,26,0.75) 0%, rgba(26,26,26,0.3) 40%, rgba(26,26,26,0) 70%);
+    z-index: 2;
+  }
+  .hero__content {
+    position: relative;
+    z-index: 3;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 0 2.5rem 4.5rem;
+    color: #fff;
+    width: 100%;
+  }
+  .hero h1 {
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    color: #fff;
+    line-height: 1.05;
+    margin-bottom: 1rem;
+    font-weight: 500;
+  }
+  .hero__tagline {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+    color: #f0e8d8;
+    margin-bottom: 0.75rem;
+    font-weight: 400;
+  }
+  .hero__location {
+    font-size: 0.95rem;
+    color: #d8d2c3;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* --- SECTION BASE --- */
+  section.content {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 6rem 2.5rem;
+  }
+  .section-label {
+    font-size: 0.78rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 1.2rem;
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.9rem;
+  }
+  .section-label__num {
+    font-family: 'Lora', serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    font-weight: 400;
+    letter-spacing: 0.03em;
+    text-transform: none;
+    opacity: 0.65;
+  }
+  h2.section-title {
+    font-size: clamp(1.9rem, 3.2vw, 2.6rem);
+    margin-bottom: 2.5rem;
+    line-height: 1.2;
+    max-width: 820px;
+  }
+  h2.section-title::after {
+    content: '';
+    display: block;
+    width: 46px;
+    height: 3px;
+    background: var(--accent);
+    margin-top: 1.1rem;
+    opacity: 0.9;
+  }
+
+  /* Divider between consecutive plain-background sections */
+  section.content--rule-after {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4rem;
+  }
+  section.content--tight-top {
+    padding-top: 4rem;
+  }
+
+  /* Alternating section background for visual rhythm */
+  section.content--inset {
+    background: var(--card-bg);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    max-width: none;
+    padding: 0;
+  }
+  section.content--inset > .content__inner {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 6rem 2.5rem;
+  }
+
+  /* --- ABOUT --- */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.9fr 1fr;
+    gap: 3rem;
+    align-items: start;
+  }
+  @media (max-width: 820px) {
+    .about-grid { grid-template-columns: 1fr; gap: 1.75rem; }
+  }
+  .about-text {
+    font-size: 1.08rem;
+    line-height: 1.75;
+    color: var(--text);
+  }
+  .about-text p { margin-bottom: 1.25rem; }
+  .about-text p:last-child { margin-bottom: 0; }
+  .about-aside {
+    background: var(--card-bg);
+    border-left: 3px solid var(--accent);
+    padding: 1.75rem 1.5rem;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+  .about-aside__label {
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 0.65rem;
+    display: block;
+  }
+  .about-aside__item {
+    display: block;
+    margin-bottom: 0.4rem;
+    color: var(--text);
+    font-size: 0.95rem;
+  }
+  .about-aside__item:last-child { margin-bottom: 0; }
+  .about-aside__item strong {
+    display: block;
+    font-family: 'Lora', serif;
+    font-size: 1.02rem;
+    color: var(--text);
+    font-weight: 600;
+    margin-bottom: 0.1rem;
+  }
+
+  /* --- PROJECTS GRID --- */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2rem;
+  }
+  .project-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .project-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(27, 54, 93, 0.1);
+  }
+  .project-card__image {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background-size: cover;
+    background-position: center;
+    background-color: #e8e2d0;
+    position: relative;
+  }
+  .project-card__image--placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1b365d 0%, #2a4d7a 100%);
+    color: #f5f1e8;
+    font-family: 'Lora', serif;
+    font-size: 2rem;
+    letter-spacing: 0.1em;
+  }
+  .project-card__body {
+    padding: 1.5rem 1.75rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+  .project-card__meta {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+  }
+  .project-card__title {
+    font-family: 'Lora', serif;
+    font-size: 1.3rem;
+    line-height: 1.3;
+    margin-bottom: 0.8rem;
+    font-weight: 500;
+  }
+  .project-card__desc {
+    font-size: 0.96rem;
+    line-height: 1.55;
+    color: var(--text-muted);
+    margin-bottom: 1.25rem;
+    flex-grow: 1;
+  }
+  .project-card__link {
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--accent);
+    border-bottom: 1px solid var(--accent);
+    display: inline-block;
+    padding-bottom: 2px;
+    align-self: flex-start;
+  }
+
+  /* --- CASE STUDIES --- */
+  .case-study {
+    margin-bottom: 5rem;
+  }
+  .case-study:last-child { margin-bottom: 0; }
+  .case-study__header {
+    margin-bottom: 1.5rem;
+    max-width: 760px;
+  }
+  .case-study__title {
+    font-size: 1.6rem;
+    margin-bottom: 0.6rem;
+    font-weight: 500;
+  }
+  .case-study__context {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 1rem;
+  }
+  .case-study__desc {
+    font-size: 1rem;
+    line-height: 1.65;
+  }
+  .case-study__gallery {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .gallery-3col { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+  .gallery-item {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    display: block;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .gallery-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(27, 54, 93, 0.1);
+    border-bottom-color: var(--border);
+  }
+  .gallery-item__image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background-size: cover;
+    background-position: center;
+    background-color: #e8e2d0;
+    display: block;
+  }
+  .gallery-item__caption {
+    padding: 0.9rem 1.1rem;
+    font-size: 0.88rem;
+    color: var(--text-muted);
+    border-top: 1px solid var(--border);
+  }
+  a.gallery-item { border-bottom: 1px solid var(--border); }
+  a.gallery-item:hover { border-bottom-color: var(--border); }
+
+  /* --- COMPILED PORTFOLIO (A6) --- */
+  .a6-cover-row {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 2.5rem;
+    margin-bottom: 2.5rem;
+    align-items: center;
+  }
+  @media (max-width: 760px) {
+    .a6-cover-row { grid-template-columns: 1fr; gap: 1.5rem; }
+  }
+  .a6-cover {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 0.5rem;
+  }
+  .a6-cover img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .a6-cta {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .a6-cta p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  .a6-cta__button {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 0.85rem 1.6rem;
+    border: 1.5px solid var(--accent);
+    color: var(--accent);
+    font-weight: 600;
+    font-size: 0.92rem;
+    letter-spacing: 0.02em;
+    transition: background 0.2s, color 0.2s;
+    border-bottom-color: var(--accent);
+    margin-top: 0.5rem;
+  }
+  .a6-cta__button:hover {
+    background: var(--accent);
+    color: #fff;
+  }
+  .a6-spreads {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  @media (max-width: 720px) {
+    .a6-spreads { grid-template-columns: 1fr; }
+  }
+  .a6-spread {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    padding: 0.5rem;
+    display: block;
+    transition: box-shadow 0.2s;
+    border-bottom: 1px solid var(--border);
+  }
+  .a6-spread:hover {
+    box-shadow: 0 8px 20px rgba(27, 54, 93, 0.1);
+    border-bottom-color: var(--border);
+  }
+  .a6-spread img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  .a6-spread__label {
+    display: block;
+    padding: 0.6rem 0.5rem 0.3rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+  }
+
+  /* --- WRITING --- */
+  .writing-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem 2.5rem;
+  }
+  @media (max-width: 820px) {
+    .writing-list { grid-template-columns: 1fr; }
+  }
+  .writing-item {
+    padding-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .writing-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .writing-item__meta {
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+  }
+  .writing-item__title {
+    font-family: 'Lora', serif;
+    font-size: 1.2rem;
+    line-height: 1.35;
+    margin-bottom: 0.6rem;
+    font-weight: 500;
+  }
+  .writing-item__summary {
+    color: var(--text-muted);
+    font-size: 0.96rem;
+    line-height: 1.6;
+    margin-bottom: 0.75rem;
+  }
+  .writing-item__link {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  /* --- CAPABILITIES --- */
+  .capabilities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2.5rem;
+  }
+  .capability-group {
+    padding-left: 1.1rem;
+    border-left: 2.5px solid var(--accent);
+  }
+  .capability-group__title {
+    font-family: 'Lora', serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--accent);
+    margin-bottom: 0.75rem;
+  }
+  .capability-group__list {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    line-height: 1.75;
+  }
+
+  /* --- CONTACT (dark CTA band) --- */
+  .contact-block {
+    text-align: center;
+    padding: 5.5rem 2rem 6.5rem;
+    background: var(--accent);
+    color: #fff;
+    border-top: none;
+  }
+  .contact-block .section-label {
+    color: #e8d9b8;
+  }
+  .contact-block .section-label__num {
+    color: #e8d9b8;
+    opacity: 0.85;
+  }
+  .contact-block h2 {
+    font-size: 2.1rem;
+    margin-bottom: 1.2rem;
+    color: #fff;
+  }
+  .contact-block h2::after {
+    background: #e8d9b8;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .contact-block p {
+    max-width: 560px;
+    margin: 0 auto 2.5rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 1.05rem;
+    line-height: 1.65;
+  }
+  .contact-links {
+    display: inline-flex;
+    gap: 1.25rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .contact-link {
+    padding: 0.95rem 1.9rem;
+    border: 1.5px solid #fff;
+    color: #fff;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+    transition: background 0.2s, color 0.2s;
+    border-bottom-color: #fff;
+  }
+  .contact-link:hover {
+    background: #fff;
+    color: var(--accent);
+  }
+
+  /* --- FOOTER --- */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    background: var(--card-bg);
+  }
+
+  /* --- RESPONSIVE --- */
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    section.content { padding: 4rem 1.5rem; }
+    .hero__content { padding: 0 1.5rem 3rem; }
+    .contact-block { padding: 4rem 1.5rem 5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" aria-label="Primary navigation">
+  <div class="nav__inner">
+    <a class="nav__brand" href="#top">Liam Montgomery</a>
+    <div class="nav__links">
+      <a class="nav__link nav__link--section" href="#about">About</a>
+      <a class="nav__link nav__link--section" href="#projects">Projects</a>
+      <a class="nav__link nav__link--section" href="#case-studies">Case Studies</a>
+      <a class="nav__link nav__link--section" href="#writing">Writing</a>
+      <a class="nav__link nav__link--section" href="#contact">Contact</a>
+      <a class="nav__link nav__link--button" href="assets/Liam_Montgomery_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+    </div>
+  </div>
+</nav>
+
+<a id="top"></a>
+
+<!-- HERO -->
+<section class="hero" aria-label="Introduction">
+  <div class="hero__bg" role="img" aria-label="Hypsometric terrain map of the Portland metropolitan region"></div>
+  <div class="hero__gradient"></div>
+  <div class="hero__content">
+    <h1>Liam Montgomery</h1>
+    <div class="hero__tagline">Applied geographer and GIS analyst</div>
+    <div class="hero__location">Boulder &nbsp;·&nbsp; Denver, Colorado</div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="content content--rule-after" id="about">
+  <span class="section-label"><span class="section-label__num">01</span>About</span>
+  <h2 class="section-title">Spatial analysis for urban and environmental questions</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I work at the intersection of remote sensing, urban planning, and applied spatial analysis, using satellite imagery, statistical cartography, and selectively-applied ML to look at how cities grow, where access to resources falls across neighborhoods, and how planning decisions play out on the ground.</p>
+      <p>My recent research projects have covered a range of geographies and methods, from a 40-year Landsat-based study of urban growth and vegetation change in Denver, to a collaborative Esri Story Map on Medellín's Metrocable system, to the GIS evidence package for a land-tenure case in Lima, Perú produced under supervised research with Prof. Jota Samper at CU Boulder.</p>
+      <p>I'm looking for entry-level analyst and planning-support roles in the Front Range corridor, whether that means municipal and regional planning agencies, conservation organizations, public-sector research, or applied geospatial consulting.</p>
+    </div>
+    <aside class="about-aside">
+      <span class="about-aside__label">Credentials</span>
+      <div class="about-aside__item"><strong>BA, Human Geography</strong>CU Boulder · December 2025</div>
+      <div class="about-aside__item"><strong>Environmental Planning Minor</strong>Urban design focus · CU ENVD school</div>
+      <div class="about-aside__item"><strong>GIS &amp; Computational Science</strong>Certification · CU Boulder</div>
+    </aside>
+  </div>
+</section>
+
+<!-- SELECTED PROJECTS -->
+<section class="content content--tight-top" id="projects">
+  <span class="section-label"><span class="section-label__num">02</span>Selected Projects</span>
+  <h2 class="section-title">Five projects across remote sensing, planning, and applied ML</h2>
+  <div class="projects-grid">
+
+    <article class="project-card">
+      <a href="https://sites.google.com/colorado.edu/denver-growth-and-veg-85-25/home" target="_blank" rel="noopener noreferrer" style="border-bottom: none;">
+        <div class="project-card__image" style="background-image: url('assets/montgomery_lab11_final.jpg');"></div>
+      </a>
+      <div class="project-card__body">
+        <div class="project-card__meta">Remote Sensing · GEOG 4093 Final · Fall 2025</div>
+        <h3 class="project-card__title">Denver Urban Growth & Greenery, 1986–2025</h3>
+        <p class="project-card__desc">A 40-year Landsat-based remote sensing study of Denver's urban expansion and intra-urban vegetation, with attention to how green-space equity has shifted along socioeconomic lines over four decades of city growth.</p>
+        <a class="project-card__link" href="https://sites.google.com/colorado.edu/denver-growth-and-veg-85-25/home" target="_blank" rel="noopener noreferrer">View the project site →</a>
+      </div>
+    </article>
+
+    <article class="project-card">
+      <a href="assets/GEOG4003_Final_Paper.pdf" target="_blank" rel="noopener noreferrer" style="border-bottom: none;">
+        <div class="project-card__image" style="background-image: url('assets/nairobi_prob_crop.jpg');"></div>
+      </a>
+      <div class="project-card__body">
+        <div class="project-card__meta">Applied ML · GEOG 4003 Final · Fall 2025</div>
+        <h3 class="project-card__title">Foundation-Model Semantic Segmentation of Satellite Imagery</h3>
+        <p class="project-card__desc">Technical paper applying ClayMAE geospatial embeddings and a custom U-Net segmentation pipeline to high-resolution Sentinel-2 imagery of Nairobi. Covers data preparation, foundation-model inference, custom weighted loss functions, and honest evaluation of model limitations. Team-credited paper where I led all technical development.</p>
+        <a class="project-card__link" href="assets/GEOG4003_Final_Paper.pdf" target="_blank" rel="noopener noreferrer">Read the paper (PDF) →</a>
+      </div>
+    </article>
+
+    <article class="project-card">
+      <a href="assets/Las_Colinas_Documentos_de_apoyo_1.pdf" target="_blank" rel="noopener noreferrer" style="border-bottom: none;">
+        <div class="project-card__image" style="background-image: url('assets/las_colinas_thumb-01.jpg'); background-position: center top;"></div>
+      </a>
+      <div class="project-card__body">
+        <div class="project-card__meta">Humanitarian GIS · Research Assistantship · 2025</div>
+        <h3 class="project-card__title">Permanence Observatory Case: Las Colinas, Lima</h3>
+        <p class="project-card__desc">Spanish-language GIS evidence document produced as supervised research under Prof. Jota Samper. Applies the Mapeo Retroactivo methodology (Samper and Liao, 2023) to 312 cadastral parcels across 2009–2025 satellite imagery, supporting the community's land-tenure recognition work.</p>
+        <a class="project-card__link" href="assets/Las_Colinas_Documentos_de_apoyo_1.pdf" target="_blank" rel="noopener noreferrer">Read the case document (PDF) →</a>
+      </div>
+    </article>
+
+    <article class="project-card">
+      <a href="https://arcg.is/Ku5X2" target="_blank" rel="noopener noreferrer" style="border-bottom: none;">
+        <div class="project-card__image" style="background-image: url('assets/medellin_hero.jpg'); background-position: left center;"></div>
+      </a>
+      <div class="project-card__body">
+        <div class="project-card__meta">Collaborative Research · Esri Story Map · May 2025</div>
+        <h3 class="project-card__title">PUI and the Cable Cars of Medellín</h3>
+        <p class="project-card__desc">Collaborative Esri Story Map exploring Medellín's Proyecto Urbano Integral and Metrocable system, with GIS analysis of transit equity, estrato-and-slope patterns, and projected population growth. Produced as part of CU's Medellín Practicum (ENVD 3009) with Dennis Swanson and Gretl Shaw.</p>
+        <a class="project-card__link" href="https://arcg.is/Ku5X2" target="_blank" rel="noopener noreferrer">View the Story Map →</a>
+      </div>
+    </article>
+
+    <article class="project-card">
+      <a href="assets/4002_final_essay_Montgomery.pdf" target="_blank" rel="noopener noreferrer" style="border-bottom: none;">
+        <div class="project-card__image" style="background-image: url('assets/tod_density_crop.jpg'); background-position: center;"></div>
+      </a>
+      <div class="project-card__body">
+        <div class="project-card__meta">Planning Policy Analysis · GEOG 4002 · Spring 2024</div>
+        <h3 class="project-card__title">Transit-Oriented Development on the Colorado Front Range</h3>
+        <p class="project-card__desc">Fourteen-page policy analysis of the NW Rail Corridor, HB24-1313, SB21-238, and Boulder's Transit Village as a baseline TOD case study, with my own GIS mapping of Boulder's zoning and density relative to the BNSF rail line.</p>
+        <a class="project-card__link" href="assets/4002_final_essay_Montgomery.pdf" target="_blank" rel="noopener noreferrer">Read the paper (PDF) →</a>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section class="content--inset" id="case-studies">
+  <div class="content__inner">
+  <span class="section-label"><span class="section-label__num">03</span>Case Studies</span>
+  <h2 class="section-title">Two multi-deliverable case studies</h2>
+
+  <div class="case-study">
+    <div class="case-study__header">
+      <h3 class="case-study__title">Portland Cartographic Series</h3>
+      <div class="case-study__context">GEOG 4103 (GIS Spatial Analytics in ArcGIS Pro) · Spring 2024</div>
+      <p class="case-study__desc">A six-piece cartographic progression across one semester, using the Portland Tri-Metro Area as a consistent study area. Builds from terrain visualization through transportation and land-use mapping, into statistical classification and regression residuals, and ends with a synthesis poster integrating the full series.</p>
+    </div>
+    <div class="case-study__gallery gallery-3col">
+      <a class="gallery-item" href="assets/montlab5final.jpg" target="_blank" rel="noopener noreferrer">
+        <div class="gallery-item__image" style="background-image: url('assets/montlab5final.jpg');"></div>
+        <div class="gallery-item__caption">Hypsometric terrain visualization</div>
+      </a>
+      <a class="gallery-item" href="assets/Montgomerylab7.jpg" target="_blank" rel="noopener noreferrer">
+        <div class="gallery-item__image" style="background-image: url('assets/Montgomerylab7.jpg');"></div>
+        <div class="gallery-item__caption">Portland road network with multi-tier hierarchy</div>
+      </a>
+      <a class="gallery-item" href="assets/montgomerylab8layout.jpg" target="_blank" rel="noopener noreferrer">
+        <div class="gallery-item__image" style="background-image: url('assets/montgomerylab8layout.jpg');"></div>
+        <div class="gallery-item__caption">Portland parks and summits with elevation labels</div>
+      </a>
+      <a class="gallery-item" href="assets/montgomery_choro.jpg" target="_blank" rel="noopener noreferrer">
+        <div class="gallery-item__image" style="background-image: url('assets/montgomery_choro.jpg');"></div>
+        <div class="gallery-item__caption">Choropleth classification comparison (Equal Interval, Geometric, Jenks, Quantile)</div>
+      </a>
+      <a class="gallery-item" href="assets/Montgomery_lab10_layout_-_Copy.jpg" target="_blank" rel="noopener noreferrer">
+        <div class="gallery-item__image" style="background-image: url('assets/Montgomery_lab10_layout_-_Copy.jpg');"></div>
+        <div class="gallery-item__caption">Population density quantile classification with regression residuals</div>
+      </a>
+      <a class="gallery-item" href="assets/montgomery_lab11_final.jpg" target="_blank" rel="noopener noreferrer">
+        <div class="gallery-item__image" style="background-image: url('assets/montgomery_lab11_final.jpg');"></div>
+        <div class="gallery-item__caption">Synthesis poster integrating transportation, parks, and population analyses</div>
+      </a>
+    </div>
+  </div>
+
+  <div class="case-study">
+    <div class="case-study__header">
+      <h3 class="case-study__title">Indian Creek Neighborhood Analysis</h3>
+      <div class="case-study__context">ENVD 2352 · Spring 2024 · South-East Denver, Colorado</div>
+      <p class="case-study__desc">A compiled portfolio bringing together a semester of work on the Indian Creek neighborhood, including a context map and demographic analysis, an ArcGIS Pro mapping sequence (zoning, land use, transportation), a web-based representation of the neighborhood, and a street-improvement project at the S. Quebec Way and Colorado Avenue intersection with both a 3D model and a 3D render. Presented here as a scrollable book layout, exactly as the final portfolio was submitted.</p>
+    </div>
+    <div class="a6-cover-row">
+      <a class="a6-cover" href="assets/montgomery_a6_final.pdf" target="_blank" rel="noopener noreferrer" style="border-bottom: none;">
+        <img src="assets/cover.jpg" alt="Indian Creek Final Portfolio cover" loading="lazy">
+      </a>
+      <div class="a6-cta">
+        <p>The portfolio contains a cover, a photo introduction to the neighborhood, a table of contents, and five project sections (context map, ArcGIS analysis, web representation, street improvement 3D model, and street improvement 3D render), laid out as a book across sixteen pages of paired spreads.</p>
+        <a class="a6-cta__button" href="assets/montgomery_a6_final.pdf" target="_blank" rel="noopener noreferrer">Download the full portfolio (PDF, 36MB) →</a>
+      </div>
+    </div>
+    <div class="a6-spreads">
+      <a class="a6-spread" href="assets/montgomery_a6_final.pdf" target="_blank" rel="noopener noreferrer">
+        <span class="a6-spread__label">Pages 2–3 · Photo introduction & contents</span>
+        <img src="assets/spread_1.jpg" alt="Pages 2 and 3: photo introduction and contents" loading="lazy">
+      </a>
+      <a class="a6-spread" href="assets/montgomery_a6_final.pdf" target="_blank" rel="noopener noreferrer">
+        <span class="a6-spread__label">Pages 4–5 · A1 Context map</span>
+        <img src="assets/spread_2.jpg" alt="Pages 4 and 5: context map" loading="lazy">
+      </a>
+      <a class="a6-spread" href="assets/montgomery_a6_final.pdf" target="_blank" rel="noopener noreferrer">
+        <span class="a6-spread__label">Pages 6–7 · A2 ArcGIS analysis</span>
+        <img src="assets/spread_3.jpg" alt="Pages 6 and 7: ArcGIS analysis" loading="lazy">
+      </a>
+      <a class="a6-spread" href="assets/montgomery_a6_final.pdf" target="_blank" rel="noopener noreferrer">
+        <span class="a6-spread__label">Pages 8–9 · A2 ArcGIS analysis, continued</span>
+        <img src="assets/spread_4.jpg" alt="Pages 8 and 9: ArcGIS analysis continued" loading="lazy">
+      </a>
+      <a class="a6-spread" href="assets/montgomery_a6_final.pdf" target="_blank" rel="noopener noreferrer">
+        <span class="a6-spread__label">Pages 10–11 · A3 Web representation</span>
+        <img src="assets/spread_5.jpg" alt="Pages 10 and 11: web representation" loading="lazy">
+      </a>
+      <a class="a6-spread" href="assets/montgomery_a6_final.pdf" target="_blank" rel="noopener noreferrer">
+        <span class="a6-spread__label">Pages 12–13 · A4 Street improvement, 3D model</span>
+        <img src="assets/spread_6.jpg" alt="Pages 12 and 13: street improvement 3D model" loading="lazy">
+      </a>
+      <a class="a6-spread" href="assets/montgomery_a6_final.pdf" target="_blank" rel="noopener noreferrer">
+        <span class="a6-spread__label">Pages 14–15 · A5 Street improvement, 3D render</span>
+        <img src="assets/spread_7.jpg" alt="Pages 14 and 15: street improvement 3D render" loading="lazy">
+      </a>
+      <a class="a6-spread" href="assets/montgomery_a6_final.pdf" target="_blank" rel="noopener noreferrer">
+        <span class="a6-spread__label">Pages 16–17 · Final spread</span>
+        <img src="assets/spread_8.jpg" alt="Pages 16 and 17: final spread" loading="lazy">
+      </a>
+    </div>
+  </div>
+
+  </div>
+</section>
+
+<!-- WRITING -->
+<section class="content" id="writing">
+  <span class="section-label"><span class="section-label__num">04</span>Writing</span>
+  <h2 class="section-title">Selected academic papers</h2>
+  <div class="writing-list">
+
+    <article class="writing-item">
+      <div class="writing-item__meta">GEOG 4003 · Fall 2025 · 7 pages · IEEE format</div>
+      <h3 class="writing-item__title">Semantic Segmentation of Informal Settlements in Nairobi Using ClayMAE Geospatial Embeddings</h3>
+      <p class="writing-item__summary">Technical paper on applying foundation-model transfer learning (Clay v1.5 MAE-ViT) and a custom U-Net segmentation pipeline to high-resolution Sentinel-2 imagery. Covers the full methodology, model architecture, and honest evaluation of model performance and limitations.</p>
+      <a class="writing-item__link" href="assets/GEOG4003_Final_Paper.pdf" target="_blank" rel="noopener noreferrer">Download PDF →</a>
+    </article>
+
+    <article class="writing-item">
+      <div class="writing-item__meta">GEOG 3622 (Cities of the Global South) · Spring 2025 · Position Paper #2</div>
+      <h3 class="writing-item__title">A Case for the Inclusion of Informal Labor in Formalized Solid Waste Management Strategies</h3>
+      <p class="writing-item__summary">Comparative analysis of informal waste pickers in Ahmedabad, Bogotá, and Dakar, examining how formalization has succeeded or failed each population along intersectional lines of caste, gender, and class.</p>
+      <a class="writing-item__link" href="assets/3622_position_paper_2.pdf" target="_blank" rel="noopener noreferrer">Download PDF →</a>
+    </article>
+
+    <article class="writing-item">
+      <div class="writing-item__meta">GEOG 3622 (Cities of the Global South) · Spring 2025 · Midterm Essay #2</div>
+      <h3 class="writing-item__title">Urban Political Ecology Applied to Global South Cities</h3>
+      <p class="writing-item__summary">Applies the Urban Political Ecology framework to the 2011 Bangkok floods and to patterns of water access, drawing on colonial-city legacies and gendered water labor to show how environmental risk falls unevenly across socio-economic lines.</p>
+      <a class="writing-item__link" href="assets/3622_take_home_midterm_essay_pt_2.pdf" target="_blank" rel="noopener noreferrer">Download PDF →</a>
+    </article>
+
+    <article class="writing-item">
+      <div class="writing-item__meta">GEOG 3622 (Cities of the Global South) · Spring 2025 · Position Paper #1</div>
+      <h3 class="writing-item__title">Relocation as Guise for Removal and the Possibility for Improvement Through Redevelopment</h3>
+      <p class="writing-item__summary">Argues that resettlement spatially and temporally dislocates urban inequity rather than addressing it, drawing on the New Delhi JJ Clusters and Medellín's PRIMED program as contrasting case studies.</p>
+      <a class="writing-item__link" href="assets/3622_position_paper_1.pdf" target="_blank" rel="noopener noreferrer">Download PDF →</a>
+    </article>
+
+    <article class="writing-item">
+      <div class="writing-item__meta">GEOG 3622 (Cities of the Global South) · Spring 2025 · Midterm Essay #1</div>
+      <h3 class="writing-item__title">Response to Ananya Roy on the Framing of Global South Urbanism</h3>
+      <p class="writing-item__summary">Critiques the flattening of Global South cities to a slum monolith, engaging with Mike Davis via Tom Angotti and with Hernando de Soto's titling theory via Alan Gilbert.</p>
+      <a class="writing-item__link" href="assets/3622_take_home_midterm_essay__pt_1_.pdf" target="_blank" rel="noopener noreferrer">Download PDF →</a>
+    </article>
+
+  </div>
+</section>
+
+<!-- CAPABILITIES -->
+<section class="content" id="capabilities">
+  <span class="section-label"><span class="section-label__num">05</span>Capabilities</span>
+  <h2 class="section-title">Technical and methodological toolkit</h2>
+  <div class="capabilities-grid">
+
+    <div class="capability-group">
+      <div class="capability-group__title">Geospatial & remote sensing</div>
+      <div class="capability-group__list">
+        ArcGIS Pro, QGIS, Google Earth Engine, ModelBuilder, geodatabase design, Spatial Analyst, Landsat and Sentinel-2 processing, NDVI and NDBI indices, change detection, supervised and unsupervised classification, cartographic layout, statistical classification (Jenks, quantile, equal interval), DEM analysis.
+      </div>
+    </div>
+
+    <div class="capability-group">
+      <div class="capability-group__title">Quantitative & ML</div>
+      <div class="capability-group__list">
+        Python (pandas, NumPy, GeoPandas, rasterio), scikit-learn (KNN, Random Forest, SVM, Gradient Boosting, AdaBoost, Lasso/Ridge), TensorFlow and Keras (feed-forward NN, U-Net semantic segmentation, LSTM time-series), foundation-model transfer learning, statistics for geographic data.
+      </div>
+    </div>
+
+    <div class="capability-group">
+      <div class="capability-group__title">Qualitative methods & research</div>
+      <div class="capability-group__list">
+        Semi-structured interview design and execution, narrative mapping, participatory research methods, feminist and critical cartography (de Certeau, Mei-Po Kwan, Pearce), urban political ecology, planning theory.
+      </div>
+    </div>
+
+    <div class="capability-group">
+      <div class="capability-group__title">Design & communication</div>
+      <div class="capability-group__list">
+        Adobe Illustrator, Photoshop, and InDesign for map and poster design, technical writing, teaching.
+      </div>
+    </div>
+
+    <div class="capability-group">
+      <div class="capability-group__title">Languages</div>
+      <div class="capability-group__list">
+        English (native). Spanish (advanced).
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-block" id="contact">
+  <h2>Get in touch</h2>
+  <p>I'm actively looking for entry-level analyst and planning-support roles on the Colorado Front Range. If you have a role in mind, a question about my work, or a project you'd like to talk through, please reach out.</p>
+  <div class="contact-links">
+    <a class="contact-link" href="mailto:liam.m.montgomery@gmail.com">Email me</a>
+    <a class="contact-link" href="https://www.linkedin.com/in/liam-montgomery-7871ba184" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  </div>
+</section>
+
+<footer>
+  © Liam Montgomery · Portfolio last updated October 2026
+</footer>
+
+</body>
+</html>
